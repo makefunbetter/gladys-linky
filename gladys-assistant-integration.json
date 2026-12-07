@@ -1,0 +1,106 @@
+{
+  "manifest_version": 1,
+  "type": "device",
+  "name": "Linky (Conso API)",
+  "description": {
+    "en": "Your Linky meter consumption from Enedis, without Gladys Plus, via Conso API.",
+    "fr": "La consommation de votre compteur Linky (Enedis), sans Gladys Plus, via Conso API."
+  },
+  "version": "1.0.0",
+  "docker_image": "ghcr.io/votre-compte-github/gladys-linky:1.0.0",
+  "gladys_version": ">=5.3.0",
+  "cover_image": "https://raw.githubusercontent.com/votre-compte-github/gladys-linky/main/cover.png",
+  "categories": ["energy"],
+  "keywords": ["linky", "enedis", "pdl", "prm", "électricité"],
+  "countries": ["FR"],
+  "transports": ["cloud"],
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": { "en": "Get your token", "fr": "Obtenir votre jeton" },
+      "description": {
+        "en": "Enedis only opens its API to approved companies. Conso API, a free service, gives you a personal token: sign in to your Enedis account from conso.boris.sh, accept the data sharing, then paste the token below.",
+        "fr": "Enedis n'ouvre son API qu'aux entreprises agréées. Conso API, un service gratuit, vous remet un jeton personnel : connectez-vous à votre espace Enedis depuis conso.boris.sh, acceptez le partage des données, puis collez le jeton ci-dessous."
+      },
+      "links": [
+        {
+          "url": "https://conso.boris.sh",
+          "label": { "en": "Get a token on Conso API", "fr": "Obtenir un jeton sur Conso API" }
+        }
+      ]
+    },
+    {
+      "key": "token",
+      "type": "secret",
+      "required": true,
+      "label": { "en": "Conso API token", "fr": "Jeton Conso API" },
+      "description": {
+        "en": "The token shown at the end of the consent on conso.boris.sh.",
+        "fr": "Le jeton affiché à la fin du consentement sur conso.boris.sh."
+      }
+    },
+    {
+      "key": "prm",
+      "type": "string",
+      "required": false,
+      "label": { "en": "Meter number (PRM)", "fr": "Numéro de compteur (PDL)" },
+      "description": {
+        "en": "The 14 digits of your meter, on your bill. Leave empty to add every meter of the token.",
+        "fr": "Les 14 chiffres de votre point de livraison, sur votre facture. Laissez vide pour tous les compteurs du jeton."
+      },
+      "placeholder": { "en": "e.g. 12345678901234", "fr": "ex. 12345678901234" }
+    },
+    {
+      "key": "granularity",
+      "type": "select",
+      "required": false,
+      "default": "daily",
+      "label": { "en": "Readings", "fr": "Relevés" },
+      "description": {
+        "en": "Half-hourly readings price peak and off-peak hours correctly, but need the load curve collection enabled in your Enedis account. After a change, update the device in the Devices tab.",
+        "fr": "La demi-heure permet de bien calculer les heures pleines et creuses, mais demande d'activer la collecte de la courbe de charge dans votre espace Enedis. Après un changement, mettez à jour l'appareil dans l'onglet Appareils."
+      },
+      "options": [
+        { "value": "daily", "label": { "en": "Daily", "fr": "Quotidiens" } },
+        {
+          "value": "thirty_minutes",
+          "label": {
+            "en": "Every 30 minutes (load curve)",
+            "fr": "Toutes les 30 minutes (courbe de charge)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "history_days",
+      "type": "number",
+      "required": false,
+      "default": 365,
+      "min": 1,
+      "max": 1095,
+      "label": { "en": "History to import (days)", "fr": "Historique à importer (jours)" },
+      "description": {
+        "en": "Days of history downloaded at the first sync: up to 3 years of daily readings, 2 years of load curve.",
+        "fr": "Jours d'historique téléchargés à la première synchronisation : jusqu'à 3 ans en quotidien, 2 ans en courbe de charge."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_connection",
+      "label": { "en": "Test the connection", "fr": "Tester la connexion" },
+      "timeout_seconds": 30
+    },
+    {
+      "key": "sync_now",
+      "label": { "en": "Sync now", "fr": "Synchroniser maintenant" },
+      "timeout_seconds": 30
+    },
+    {
+      "key": "resync_history",
+      "label": { "en": "Import the history again", "fr": "Réimporter l'historique" },
+      "timeout_seconds": 30
+    }
+  ]
+}

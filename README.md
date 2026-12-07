@@ -1,0 +1,88 @@
+# gladys-linky
+
+Intégration externe [Gladys Assistant](https://gladysassistant.com) qui
+récupère la consommation électrique d'un compteur **Linky** (Enedis) à partir
+de son numéro de PDL, **sans Gladys Plus**, via la passerelle gratuite
+[Conso API](https://conso.boris.sh).
+
+- Un appareil « Linky » par compteur (PDL / PRM) du jeton.
+- Consommation **quotidienne**, ou **par demi-heure** (courbe de charge), versée
+  dans le suivi d'énergie de Gladys, qui calcule les coûts selon votre contrat.
+- Import de l'historique (jusqu'à 3 ans) à la première synchronisation, puis une
+  lecture par jour à partir de 8 h, relancée toutes les 2 h tant qu'Enedis n'a
+  pas publié la veille.
+- Boutons « Tester la connexion », « Synchroniser maintenant », « Réimporter
+  l'historique ».
+
+Documentation utilisateur : [docs/fr.md](docs/fr.md) · [docs/en.md](docs/en.md).
+
+## Pourquoi Conso API
+
+L'API Enedis Data Connect n'est ouverte qu'aux entreprises agréées : un
+particulier ne peut pas l'appeler avec son seul PDL. L'intégration Enedis
+officielle de Gladys passe donc par Gladys Plus (payant). Conso API détient
+l'agrément, est gratuite et open source, et remet à chacun un jeton personnel
+après consentement sur l'espace Enedis. Ses quotas sont partagés par tous ses
+utilisateurs : l'intégration ne l'appelle qu'une fois par jour et par compteur
+en temps normal, à une minute tirée au hasard après 8 h.
+
+## Architecture
+
+```
+index.js            câblage du SDK (découverte, poll, actions, config)
+src/consoApi.js     client Conso API + lecture du jeton (PRM, expiration)
+src/readings.js     relevés Enedis -> kWh par jour ou par créneau de 30 min
+src/time.js         heure de Paris, changements d'heure
+src/sync.js         planification et synchronisation (curseurs, découpage)
+src/stateStore.js   état persistant dans /data
+src/devices.js      appareil Linky (une seule feature de consommation)
+src/actions.js      boutons de l'écran Configuration
+src/messages.js     messages fr/en
+```
+
+La consommation est publiée avec `publishEnergyConsumption` sur une feature
+`energy-sensor` / `daily-consumption` ou `thirty-minutes-consumption` : les
+relevés arrivent le lendemain, un index « en direct » écraserait une journée
+entière dans une demi-heure. Gladys dérive la feature de coût et la valorise.
+
+## Développement
+
+```bash
+npm install
+npm test               # node --test, aucun appel réseau
+npm run lint
+npm run format:check
+```
+
+Lancer en local contre un Gladys (≥ 5.3.0) :
+
+```bash
+GLADYS_HOST_API_URL="http://localhost:1443" \
+GLADYS_INTEGRATION_TOKEN="<jeton d'intégration>" \
+GLADYS_INTEGRATION_SELECTOR="gladys-linky" \
+DATA_DIR=./data LOG_LEVEL=debug \
+npm start
+```
+
+## Publier sur le store Gladys
+
+1. Créez un dépôt GitHub **public** `gladys-linky` et poussez ce dossier.
+2. Remplacez `votre-compte-github` par votre identifiant GitHub dans
+   `gladys-assistant-integration.json` (`docker_image` et `cover_image`).
+3. Activez GitHub Actions, puis poussez le tag `v1.0.0`
+   (`git tag v1.0.0 && git push --tags`) : le workflow construit l'image
+   multi-architecture sur `ghcr.io` et crée la release. Rendez le paquet
+   `ghcr.io/<vous>/gladys-linky` **public** dans les réglages du paquet.
+4. Ajoutez le topic `gladys-assistant-integration` au dépôt : l'indexeur
+   horaire l'ajoute au catalogue de toutes les instances Gladys.
+5. Versions suivantes : notez les changements sous `## [Unreleased]` dans
+   `CHANGELOG.md`, puis **Actions → Release → Run workflow**.
+
+Pour l'essayer avant de publier, Gladys permet aussi l'installation « dev »
+d'une intégration à partir du nom de son image Docker.
+
+## Licence
+
+Apache-2.0. Conso API est un service tiers de Boris K.
+([bokub/conso-api](https://github.com/bokub/conso-api)), sans lien avec Enedis
+ni avec Gladys Assistant.
