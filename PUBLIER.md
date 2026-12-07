@@ -15,7 +15,7 @@ Sur <https://github.com/new> :
 Dans ce dossier :
 
 ```sh
-./configurer-github.sh TON_IDENTIFIANT_GITHUB
+./configurer-github.sh makefunbetter
 ```
 
 ## 3. Envoyer le code
@@ -24,7 +24,7 @@ Dans ce dossier :
 git init -b main
 git add -A
 git commit -m "Intégration Linky (Conso API) pour Gladys"
-git remote add origin https://github.com/TON_IDENTIFIANT_GITHUB/gladys-linky.git
+git remote add origin https://github.com/makefunbetter/gladys-linky.git
 git push -u origin main
 ```
 
@@ -45,7 +45,7 @@ git push --tags
 ```
 
 Onglet **Actions** du dépôt : le workflow construit l'image Docker
-(Raspberry Pi et PC) et la pousse sur `ghcr.io/TON_IDENTIFIANT_GITHUB/gladys-linky:1.0.0`.
+(Raspberry Pi et PC) et la pousse sur `ghcr.io/makefunbetter/gladys-linky:1.0.0`.
 Attends qu'il soit vert (5 à 10 minutes).
 
 ## 6. Rendre l'image publique

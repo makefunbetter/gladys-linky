@@ -7,9 +7,9 @@
     "fr": "La consommation de votre compteur Linky (Enedis), sans Gladys Plus, via Conso API."
   },
   "version": "1.0.0",
-  "docker_image": "ghcr.io/votre-compte-github/gladys-linky:1.0.0",
+  "docker_image": "ghcr.io/makefunbetter/gladys-linky:1.0.0",
   "gladys_version": ">=5.3.0",
-  "cover_image": "https://raw.githubusercontent.com/votre-compte-github/gladys-linky/main/cover.png",
+  "cover_image": "https://raw.githubusercontent.com/makefunbetter/gladys-linky/main/cover.png",
   "categories": ["energy"],
   "keywords": ["linky", "enedis", "pdl", "prm", "électricité"],
   "countries": ["FR"],

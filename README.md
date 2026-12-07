@@ -67,7 +67,7 @@ npm start
 ## Publier sur le store Gladys
 
 1. Créez un dépôt GitHub **public** `gladys-linky` et poussez ce dossier.
-2. Remplacez `votre-compte-github` par votre identifiant GitHub dans
+2. Remplacez `makefunbetter` par votre identifiant GitHub dans
    `gladys-assistant-integration.json` (`docker_image` et `cover_image`).
 3. Activez GitHub Actions, puis poussez le tag `v1.0.0`
    (`git tag v1.0.0 && git push --tags`) : le workflow construit l'image
