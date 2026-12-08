@@ -17,8 +17,20 @@ const STATUS = {
     fr: 'Le jeton ne donne pas accès à ce compteur (PDL) : vérifiez le PDL de la configuration.',
   },
   auth: {
-    en: 'Conso API refused the token: renew your consent on conso.boris.sh.',
-    fr: 'Conso API a refusé le jeton : renouvelez votre consentement sur conso.boris.sh.',
+    en: 'Conso API refused the token: renew your consent on conso.boris.sh, then paste the new token. No automatic call until then.',
+    fr: "Conso API a refusé le jeton : renouvelez votre consentement sur conso.boris.sh, puis collez le nouveau jeton. Plus d'appel automatique d'ici là.",
+  },
+  blocked: {
+    en: 'Conso API has blocked the IP address of this Gladys (too many requests, see conso.boris.sh/blocage-ip). A new token does not help. The integration no longer calls Conso API until you save the configuration again: wait several days before doing so.',
+    fr: "Conso API a bloqué l'adresse IP de ce Gladys (trop de requêtes, voir conso.boris.sh/blocage-ip). Un nouveau jeton n'y change rien. L'intégration n'appelle plus Conso API jusqu'au prochain enregistrement de la configuration : attendez plusieurs jours avant de le faire.",
+  },
+  rate: {
+    en: 'Conso API is saturated (rate limit): the integration will try again tomorrow.',
+    fr: "Conso API est saturée (limite de débit) : l'intégration réessaiera demain.",
+  },
+  budget: {
+    en: 'Daily limit of Conso API requests reached for this meter (3 a day, as its author asks): the integration will go on tomorrow.',
+    fr: "Limite quotidienne de requêtes Conso API atteinte pour ce compteur (3 par jour, comme le demande son auteur) : l'intégration continuera demain.",
   },
   request: {
     en: 'Enedis refused the request. If you chose half-hourly readings, enable the load curve collection in your Enedis account.',
@@ -29,12 +41,12 @@ const STATUS = {
     fr: "Gladys a refusé les relevés : ouvrez l'onglet Appareils et mettez à jour (ou ajoutez) l'appareil Linky.",
   },
   server: {
-    en: 'Enedis or Conso API is unavailable, the integration will retry later.',
-    fr: "Enedis ou Conso API est indisponible, l'intégration réessaiera plus tard.",
+    en: 'Enedis or Conso API is unavailable: the integration will retry once this afternoon, otherwise tomorrow.',
+    fr: "Enedis ou Conso API est indisponible : l'intégration réessaiera une fois cet après-midi, sinon demain.",
   },
   network: {
-    en: 'Conso API is unreachable, the integration will retry later.',
-    fr: "Conso API est injoignable, l'intégration réessaiera plus tard.",
+    en: 'Conso API is unreachable: the integration will retry once this afternoon, otherwise tomorrow.',
+    fr: "Conso API est injoignable : l'intégration réessaiera une fois cet après-midi, sinon demain.",
   },
   format: {
     en: 'Conso API answered in an unexpected way.',
@@ -75,8 +87,14 @@ export function syncResultMessage(results) {
   }
   if (results.some((r) => r.pending)) {
     return {
-      en: 'Sync started: the history download goes on in the background, check the graphs in a few minutes.',
-      fr: "Synchronisation lancée : le téléchargement de l'historique continue en arrière-plan, consultez les graphiques dans quelques minutes.",
+      en: 'Sync started: it goes on in the background, check the graphs in a few minutes.',
+      fr: 'Synchronisation lancée : elle continue en arrière-plan, consultez les graphiques dans quelques minutes.',
+    };
+  }
+  if (results.every((r) => r.alreadyDone)) {
+    return {
+      en: 'Already synced today: Enedis publishes new readings once a day, nothing more to fetch before tomorrow.',
+      fr: "Déjà synchronisé aujourd'hui : Enedis publie les relevés une fois par jour, rien de plus à récupérer avant demain.",
     };
   }
   const total = results.reduce((sum, r) => sum + r.published, 0);
@@ -86,8 +104,19 @@ export function syncResultMessage(results) {
       .filter(Boolean)
       .sort()
       .at(-1) ?? '-';
+  const historyFrom = results
+    .map((r) => r.historyFrom)
+    .filter(Boolean)
+    .sort()
+    .at(-1);
+  const history = historyFrom
+    ? {
+        en: ` Older history comes back little by little, one chunk a day (now back to ${historyFrom}).`,
+        fr: ` L'historique plus ancien arrive petit à petit, un bloc par jour (pour l'instant depuis le ${historyFrom}).`,
+      }
+    : { en: '', fr: '' };
   return {
-    en: `Sync done: ${total} readings sent to Gladys, up to ${last}.`,
-    fr: `Synchronisation terminée : ${total} relevés envoyés à Gladys, jusqu'au ${last}.`,
+    en: `Sync done: ${total} readings sent to Gladys, up to ${last}.${history.en}`,
+    fr: `Synchronisation terminée : ${total} relevés envoyés à Gladys, jusqu'au ${last}.${history.fr}`,
   };
 }

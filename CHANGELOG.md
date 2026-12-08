@@ -12,6 +12,13 @@ the notes of the version's GitHub Release.
 
 ### Fixed
 
+- Follow the Conso API rules (https://conso.boris.sh/blocage-ip), whose
+  breach gets the IP address blocked for months: at most 3 requests a day per
+  meter, buttons and history included, kept across restarts; one retry in the
+  afternoon instead of every 1-2 hours; history fetched one chunk a day, most
+  recent first, instead of in a burst; a refused token (401) or a blocked IP
+  (403, now told apart) stops every automatic call until the configuration is
+  saved again.
 - The container no longer crashes with "permission denied" on package.json
   when the source files have owner-only permissions.
 

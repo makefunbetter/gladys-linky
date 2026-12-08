@@ -21,6 +21,7 @@ export function createStateStore(dataDir = process.env.DATA_DIR ?? '/data') {
       state = {};
     }
     state.cursors ??= {};
+    state.history ??= {};
     state.meters ??= {};
     // A minute of its own past the hour, so the Gladys instances do not all
     // call Conso API at the same time (its author asks for a non-round time).
@@ -46,6 +47,14 @@ export function createStateStore(dataDir = process.env.DATA_DIR ?? '/data') {
       (await load()).cursors[featureId] = day;
       await save();
     },
+    /** Oldest day downloaded of a feature while its history is still being filled. */
+    async getHistoryStart(featureId) {
+      return (await load()).history[featureId];
+    },
+    async setHistoryStart(featureId, day) {
+      (await load()).history[featureId] = day;
+      await save();
+    },
     async getMeter(prm) {
       return (await load()).meters[prm] ?? {};
     },
@@ -58,7 +67,11 @@ export function createStateStore(dataDir = process.env.DATA_DIR ?? '/data') {
     async reset() {
       const current = await load();
       current.cursors = {};
-      current.meters = {};
+      current.history = {};
+      // The request counters of the day stay: a reset never gives more calls.
+      for (const [prm, meter] of Object.entries(current.meters)) {
+        current.meters[prm] = { day: meter.day, calls: meter.calls, runs: meter.runs };
+      }
       await save();
     },
   };

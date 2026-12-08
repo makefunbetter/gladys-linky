@@ -34,7 +34,7 @@ async function syncCreatedDevices(gladys, { config, syncer }) {
 
 export const ACTIONS = {
   /** One call to Conso API: the token, the meters and the last reading. */
-  async test_connection(gladys, { config, clientFactory = createConsoApiClient }) {
+  async test_connection(gladys, { config, syncer, clientFactory = createConsoApiClient }) {
     if (!hasToken(config)) return statusMessage('config');
     let prms;
     try {
@@ -45,6 +45,8 @@ export const ACTIONS = {
     if (prms.length === 0) return statusMessage('prm');
     const today = parisDate();
     try {
+      // The test is a real call: it spends from the daily budget too.
+      if (syncer) await syncer.spendCall(prms[0]);
       const reading = await clientFactory({ token: config.token }).getDailyConsumption(
         prms[0],
         addDays(today, -7),
@@ -60,7 +62,10 @@ export const ACTIONS = {
 
   sync_now: syncCreatedDevices,
 
-  /** Forget the sync cursors, then download the whole history again. */
+  /**
+   * Forget the sync cursors, then download the history again: the most recent
+   * days now, the older ones one chunk a day (see src/sync.js).
+   */
   async resync_history(gladys, context) {
     await context.store.reset();
     return syncCreatedDevices(gladys, context);

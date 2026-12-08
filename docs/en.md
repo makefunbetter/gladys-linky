@@ -17,12 +17,19 @@ What you get:
 - one **Linky** device per meter (delivery point, PDL or PRM);
 - its **daily consumption**, or its **half-hourly consumption** if you choose
   the load curve;
-- up to **3 years of history** imported at the first sync;
+- up to **3 years of history**, fetched little by little;
 - the **cost** computed by Gladys from your energy contract.
 
 Readings arrive one day late: Enedis publishes yesterday's consumption
-around 8 a.m. The integration reads your meter once a day from 8 a.m.
-(French time), then retries every 2 hours until yesterday is available.
+around 8 a.m. The integration reads your meter once a day, a few minutes
+after 8 a.m. (French time), and retries only once in the afternoon if
+yesterday is not available yet.
+
+Conso API is a free service run by one person: it blocks for months, without
+warning, the IP address of installations that call it too often
+([its rules](https://conso.boris.sh/blocage-ip)). So the integration **never
+makes more than 3 requests a day per meter**, "Test" and "Sync" buttons
+included. This counter survives restarts and history reimports.
 
 ## Prerequisites
 
@@ -52,33 +59,42 @@ around 8 a.m. The integration reads your meter once a day from 8 a.m.
    and attach your contract to it to get the costs.
 
 The first sync starts within a minute of adding the device, if it is past
-8 a.m.; otherwise click **Sync now**. Importing a half-hourly history takes a
-few minutes.
+8 a.m.; otherwise click **Sync now**. The last 7 days (half-hourly) or the
+last year (daily) come at once. Older history then comes one chunk a day:
+7 days of half-hours, or 1 year of daily readings. A year of half-hours thus
+takes about 7 weeks to fill. For a long history right away, choose daily.
 
 If you switch between daily and half-hourly readings, update the device in
 the **Devices** tab: the history of the other granularity is kept, the new
-one is imported from the start.
+one is fetched little by little.
 
 ## Actions
 
 - **Test the connection**: checks the token and shows the last known
   consumption.
-- **Sync now**: reads your meters right away, without waiting for tomorrow.
-- **Import the history again**: forgets what was synced and downloads the
-  whole chosen history again.
+- **Sync now**: reads your meters right away. Does nothing if today's sync
+  already succeeded.
+- **Import the history again**: forgets what was synced and fetches the
+  history again, little by little.
+
+Each click on "Test" or "Sync" uses one of the 3 requests of the day.
 
 ## Troubleshooting
 
 - **"Conso API refused the token"**: your consent expired or was revoked.
-  Give it again on conso.boris.sh and paste the new token.
+  Give it again on conso.boris.sh and paste the new token. The integration
+  stops calling Conso API until then.
+- **"Conso API has blocked the IP address"**: too many requests left your
+  connection (this integration or another Linky tool). A new token does not
+  help and the block can last long. The integration stops by itself; save
+  the configuration again only after several days.
+- **"Daily limit reached"**: the 3 requests of the day are used, the sync
+  goes on tomorrow.
 - **"Enedis refused the request"** with half-hourly readings: the load curve
   collection is not enabled, or was only just enabled.
 - **"Gladys refused the readings"**: the device is not added, or needs an
   update in the Devices tab after a change of readings.
 - **No data for yesterday at 9 a.m.**: Enedis sometimes publishes later; the
-  integration retries every 2 hours.
-- Conso API is a free service shared by all its users: the integration calls
-  it at most once a day per meter in normal operation. Avoid clicking "Sync
-  now" over and over.
+  integration retries once in the afternoon, otherwise the next day.
 - The integration logs are available from the Gladys interface
   (`LOG_LEVEL=debug` for details). The token never appears in them.

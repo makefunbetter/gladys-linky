@@ -108,8 +108,8 @@
         "fr": "Historique à importer (jours)"
       },
       "description": {
-        "en": "Days of history downloaded at the first sync: up to 3 years of daily readings, 2 years of load curve.",
-        "fr": "Jours d'historique téléchargés à la première synchronisation : jusqu'à 3 ans en quotidien, 2 ans en courbe de charge."
+        "en": "Days of history to fetch: up to 3 years of daily readings, 2 years of load curve. The recent days come at once, older ones one chunk a day (Conso API allows only a few requests a day).",
+        "fr": "Jours d'historique à récupérer : jusqu'à 3 ans en quotidien, 2 ans en courbe de charge. Les jours récents arrivent tout de suite, les plus anciens un bloc par jour (Conso API n'autorise que quelques requêtes par jour)."
       }
     }
   ],

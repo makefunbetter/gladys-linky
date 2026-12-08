@@ -47,14 +47,14 @@ gladys.onScanRequest(async () => {
 });
 
 // --- Polling: Gladys polls each created Linky once a minute ------------------
-// The read itself is due once a day (src/sync.js) and can take minutes on the
-// first sync (history download): it runs in the background, never in the poll.
+// The read itself is due once a day (src/sync.js, at most twice with the
+// retry): it runs in the background, never in the poll.
 gladys.onPoll(async (device) => {
   const prm = prmOfDevice(gladys, device);
   if (!prm || !hasToken(config) || syncer.isRunning(prm)) return;
   if (!(await syncer.isDue(prm))) return;
   syncer
-    .syncNow(prm, config)
+    .syncNow(prm, config, { auto: true })
     .then(() => gladys.setConnectionStatus(true))
     .catch(async (err) => {
       // The code only: never the token nor a response body.

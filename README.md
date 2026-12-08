@@ -8,9 +8,12 @@ de son numéro de PDL, **sans Gladys Plus**, via la passerelle gratuite
 - Un appareil « Linky » par compteur (PDL / PRM) du jeton.
 - Consommation **quotidienne**, ou **par demi-heure** (courbe de charge), versée
   dans le suivi d'énergie de Gladys, qui calcule les coûts selon votre contrat.
-- Import de l'historique (jusqu'à 3 ans) à la première synchronisation, puis une
-  lecture par jour à partir de 8 h, relancée toutes les 2 h tant qu'Enedis n'a
-  pas publié la veille.
+- Une lecture par jour à 8 h et quelques minutes, une seule relance l'après-midi
+  si Enedis n'a pas encore publié la veille. Jamais plus de 3 requêtes par jour
+  et par compteur, boutons compris, pour respecter les
+  [règles de Conso API](https://conso.boris.sh/blocage-ip).
+- Historique (jusqu'à 3 ans) récupéré petit à petit : les jours récents tout de
+  suite, puis un bloc plus ancien par jour.
 - Boutons « Tester la connexion », « Synchroniser maintenant », « Réimporter
   l'historique ».
 

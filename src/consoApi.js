@@ -18,7 +18,7 @@ export const DATA_TYPES = {
 /** Error of a Conso API call; `code` drives the message shown to the user. */
 export class ConsoApiError extends Error {
   /**
-   * @param {'config'|'auth'|'request'|'server'|'network'|'format'} code
+   * @param {'config'|'auth'|'blocked'|'rate'|'budget'|'request'|'server'|'network'|'format'} code
    * @param {string} message
    * @param {number} [status]
    */
@@ -79,11 +79,17 @@ export function createConsoApiClient({ token, fetchImpl = globalThis.fetch, time
     } catch {
       body = null;
     }
-    if (response.status === 401 || response.status === 403) {
+    if (response.status === 401) {
       throw new ConsoApiError('auth', 'Conso API refused the token', response.status);
     }
+    // 403 "Sorry, you have been blocked": Conso API blocked the IP address of
+    // this Gladys for too many requests (https://conso.boris.sh/blocage-ip).
+    // A new token does not help; any further call can make it last longer.
+    if (response.status === 403) {
+      throw new ConsoApiError('blocked', 'Conso API blocked this IP address', response.status);
+    }
     if (response.status === 429) {
-      throw new ConsoApiError('server', 'Conso API rate limit reached', response.status);
+      throw new ConsoApiError('rate', 'Conso API rate limit reached', response.status);
     }
     if (response.status >= 400 && response.status < 500) {
       const detail = body?.error?.error_description ?? body?.message ?? '';

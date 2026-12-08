@@ -48,7 +48,8 @@ test('the client maps the HTTP errors to codes', async () => {
   for (const [status, code] of [
     [401, 'auth'],
     [400, 'request'],
-    [429, 'server'],
+    [403, 'blocked'],
+    [429, 'rate'],
     [500, 'server'],
   ]) {
     const client = createConsoApiClient({
