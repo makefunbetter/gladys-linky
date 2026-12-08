@@ -2,8 +2,22 @@
 
 Intégration externe [Gladys Assistant](https://gladysassistant.com) qui
 récupère la consommation électrique d'un compteur **Linky** (Enedis) à partir
-de son numéro de PDL, **sans Gladys Plus**, via la passerelle gratuite
+de son numéro de PDL, via la passerelle gratuite
 [Conso API](https://conso.boris.sh).
+
+## Pourquoi ce projet
+
+Tout est parti d'un contrat **EDF Tempo**. Avec Tempo, le prix du kWh change
+selon la couleur du jour : bleu, blanc ou rouge. Un jour rouge en heures
+pleines, le kWh coûte plusieurs fois plus cher qu'un jour bleu. Pour garder la
+main sur sa facture, il faut donc voir sa consommation jour par jour, et même
+demi-heure par demi-heure, en face du bon tarif.
+
+Cette intégration fait remonter les relevés de votre Linky dans le suivi
+d'énergie de Gladys. Gladys y applique votre contrat Tempo : vous voyez ce que
+vous avez consommé, à quelle heure, et combien ça vous a coûté selon la couleur
+du jour. De quoi repérer ce qui tourne pendant les jours rouges, et décaler ce
+qui peut l'être.
 
 - Un appareil « Linky » par compteur (PDL / PRM) du jeton.
 - Consommation **quotidienne**, ou **par demi-heure** (courbe de charge), versée
@@ -22,8 +36,7 @@ Documentation utilisateur : [docs/fr.md](docs/fr.md) · [docs/en.md](docs/en.md)
 ## Pourquoi Conso API
 
 L'API Enedis Data Connect n'est ouverte qu'aux entreprises agréées : un
-particulier ne peut pas l'appeler avec son seul PDL. L'intégration Enedis
-officielle de Gladys passe donc par Gladys Plus (payant). Conso API détient
+particulier ne peut pas l'appeler avec son seul PDL. Conso API détient
 l'agrément, est gratuite et open source, et remet à chacun un jeton personnel
 après consentement sur l'espace Enedis. Ses quotas sont partagés par tous ses
 utilisateurs : l'intégration ne l'appelle qu'une fois par jour et par compteur
@@ -84,8 +97,18 @@ npm start
 Pour l'essayer avant de publier, Gladys permet aussi l'installation « dev »
 d'une intégration à partir du nom de son image Docker.
 
+## Qui est derrière
+
+Un projet personnel, né de l'envie de dompter un contrat Tempo, et développé
+de bout en bout avec [Claude](https://claude.ai), l'assistant d'Anthropic : du
+code aux tests en passant par cette documentation. Les retours, idées et
+corrections sont les bienvenus dans les issues.
+
+Un grand merci à Boris K., qui fait vivre gratuitement
+[Conso API](https://conso.boris.sh) ([bokub/conso-api](https://github.com/bokub/conso-api)) :
+sans lui, ce projet n'existerait pas. Respectez ses règles d'utilisation, c'est
+ce qui permet au service de rester ouvert à tous.
+
 ## Licence
 
-Apache-2.0. Conso API est un service tiers de Boris K.
-([bokub/conso-api](https://github.com/bokub/conso-api)), sans lien avec Enedis
-ni avec Gladys Assistant.
+Apache-2.0.
