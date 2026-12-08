@@ -1,8 +1,9 @@
 # Linky (Conso API)
 
 Cette intégration récupère la consommation électrique de votre compteur
-**Linky** chez Enedis et l'envoie dans le suivi d'énergie de Gladys, **sans
-abonnement Gladys Plus**.
+**Linky** chez Enedis et l'envoie dans le suivi d'énergie de Gladys. Avec un
+contrat comme EDF Tempo, vous voyez ce que chaque jour vous a coûté selon sa
+couleur.
 
 ## Présentation
 

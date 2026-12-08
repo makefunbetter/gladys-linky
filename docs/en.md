@@ -1,8 +1,9 @@
 # Linky (Conso API)
 
 This integration reads the electricity consumption of your **Linky** meter
-from Enedis (France) and feeds it into the Gladys energy monitoring,
-**without a Gladys Plus subscription**.
+from Enedis (France) and feeds it into the Gladys energy monitoring. With a
+contract such as EDF Tempo, you see what each day cost you according to its
+colour.
 
 ## Overview
 
