@@ -24,7 +24,7 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- One Linky device per meter (PRM) of the Conso API token, without Gladys Plus.
+- One Linky device per meter (PRM) of the Conso API token.
 - Daily consumption, or half-hourly consumption from the load curve, fed into
   the Gladys energy monitoring (cost computed by Gladys from your contract).
 - Import of up to 3 years of history at the first sync, then one read a day

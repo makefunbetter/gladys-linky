@@ -2,7 +2,7 @@
   "name": "gladys-linky",
   "version": "1.0.0",
   "private": true,
-  "description": "Gladys Assistant external integration: Linky (Enedis) electricity consumption via Conso API, without Gladys Plus.",
+  "description": "Gladys Assistant external integration: Linky (Enedis) electricity consumption via Conso API.",
   "type": "module",
   "main": "index.js",
   "scripts": {

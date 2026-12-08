@@ -3,8 +3,8 @@
   "type": "device",
   "name": "Linky (Conso API)",
   "description": {
-    "en": "Your Linky meter consumption from Enedis, without Gladys Plus, via Conso API.",
-    "fr": "La consommation de votre compteur Linky (Enedis), sans Gladys Plus, via Conso API."
+    "en": "Your Linky meter consumption from Enedis, via Conso API.",
+    "fr": "La consommation de votre compteur Linky (Enedis), via Conso API."
   },
   "version": "1.0.0",
   "docker_image": "gladys-linky:dev",
