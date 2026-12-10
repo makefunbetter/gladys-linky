@@ -32,10 +32,12 @@ GitHub demande un identifiant et un **jeton** (pas ton mot de passe) : crée-le 
 <https://github.com/settings/tokens> (« Generate new token (classic) », coche `repo`
 et `workflow`).
 
-## 4. Autoriser les workflows à publier
+## 4. Permissions des workflows
 
-Sur le dépôt : **Settings → Actions → General → Workflow permissions** → coche
-**Read and write permissions** → Save.
+Rien à changer : laisse **Settings → Actions → General → Workflow permissions**
+sur « Read repository contents ». Chaque workflow demande lui-même, dans son
+fichier, les seuls droits dont il a besoin (`packages: write` pour publier
+l'image, `contents: write` pour la Release).
 
 ## 5. Publier la version 1.0.0
 
