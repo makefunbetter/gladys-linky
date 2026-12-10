@@ -1,6 +1,6 @@
 {
   "name": "gladys-linky",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Gladys Assistant external integration: Linky (Enedis) electricity consumption via Conso API.",
   "type": "module",

@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-10
+
 ### Fixed
 
 - Follow the Conso API rules (https://conso.boris.sh/blocage-ip), whose
@@ -30,3 +32,6 @@ the notes of the version's GitHub Release.
 - Import of up to 3 years of history at the first sync, then one read a day
   from 8 a.m., retried every 2 hours until Enedis publishes yesterday.
 - "Test the connection", "Sync now" and "Import the history again" buttons.
+
+[Unreleased]: https://github.com/makefunbetter/gladys-linky/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/makefunbetter/gladys-linky/releases/tag/v1.0.1
